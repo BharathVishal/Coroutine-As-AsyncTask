@@ -8,16 +8,20 @@ plugins {
 extensions.configure<ApplicationExtension> {
     buildFeatures.buildConfig = false
     namespace = "com.bharathvishal.coroutineasasynctask"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
     defaultConfig {
         applicationId = "com.bharathvishal.coroutineasasynctask"
         vectorDrawables {
             useSupportLibrary = true
         }
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
-        versionCode = 48
-        versionName = "1.0.27"
+        versionCode = 51
+        versionName = "1.0.28"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures {
