@@ -1,6 +1,6 @@
 /**
  *
- * Copyright 2022-2025 Bharath Vishal G.
+ * Copyright 2022-2027 Bharath Vishal G.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -49,10 +49,10 @@ import java.lang.ref.WeakReference
 
 class MainActivity : ComponentActivity(), CoroutineScope by MainScope() {
     private lateinit var activityContext: Context
-    private lateinit var coroutineJobObject: Job
+    private var coroutineJobObject: Job? = null
 
     private var enabled1 = mutableStateOf(true)
-    private var enabled2 = mutableStateOf(true)
+    private var enabled2 = mutableStateOf(false)
     private var valueOfText = mutableIntStateOf(0)
 
     private val coroutinelogtag = "coroutinelogtag"
@@ -139,7 +139,7 @@ class MainActivity : ComponentActivity(), CoroutineScope by MainScope() {
                     .show()
 
                 enabled1.value = true
-                enabled2.value = true
+                enabled2.value = false
                 valueOfText.intValue = 0
             }
         }
@@ -153,7 +153,7 @@ class MainActivity : ComponentActivity(), CoroutineScope by MainScope() {
                     Toast.makeText(context1, "Coroutine cancelled", Toast.LENGTH_SHORT).show()
 
                     enabled1.value = true
-                    enabled2.value = true
+                    enabled2.value = false
                     valueOfText.intValue = 0
                 }
             }
@@ -182,7 +182,7 @@ class MainActivity : ComponentActivity(), CoroutineScope by MainScope() {
         )
     }
 
-    @Suppress("UNNECESSARY_SAFE_CALL")
+    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     @Composable
     fun CardViewMain() {
         Column {
@@ -221,6 +221,7 @@ class MainActivity : ComponentActivity(), CoroutineScope by MainScope() {
                             enabled1.value = false
                             enabled2.value = true
                         },
+                        shapes = ButtonDefaults.shapes(),
                         enabled = enabled1.value
                     ) {
                         Text(text = "Run Coroutine")
@@ -228,12 +229,11 @@ class MainActivity : ComponentActivity(), CoroutineScope by MainScope() {
                     Button(
                         onClick = {
                             //Cancels the active coroutine
-                            if (coroutineJobObject?.isActive == true)
-                                coroutineJobObject?.cancel()
-
-                            enabled1.value = true
-                            enabled2.value = true
+                            //Run is re-enabled once the job has completed, in invokeOnCompletion
+                            coroutineJobObject?.cancel()
+                            enabled2.value = false
                         },
+                        shapes = ButtonDefaults.shapes(),
                         enabled = enabled2.value
                     ) {
                         Text(text = "Stop Coroutine")

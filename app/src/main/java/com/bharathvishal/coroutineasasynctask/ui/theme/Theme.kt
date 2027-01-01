@@ -76,6 +76,7 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Suppress("IMPLICIT_CAST_TO_ANY")
 @Composable
 fun Material3AppTheme(
@@ -126,10 +127,11 @@ fun Material3AppTheme(
         }
     }
 
-    MaterialTheme(
+    MaterialExpressiveTheme(
         colorScheme = colorScheme,
+        motionScheme = MotionScheme.expressive(),
+        shapes = Shapes,
         typography = Typography,
-        content = content,
-        shapes = Shapes
+        content = content
     )
 }
